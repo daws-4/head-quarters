@@ -1,0 +1,121 @@
+{
+  "schema_version": "1",
+  "foundation_version": "0.4.3",
+  "invariants": [
+    {
+      "id": "causal-artifacts",
+      "statement": "Preserve durable cause, otherwise-lost fact, or accepted decision; do not preserve an incident merely because it was expensive.",
+      "test": "Remove proper nouns and chronology. A useful governing distinction should remain."
+    },
+    {
+      "id": "epistemic-separation",
+      "statement": "Evidence, interpretation, proposal, accepted decision, and later observation remain distinguishable.",
+      "test": "A reader can identify what was observed versus inferred or authorized."
+    },
+    {
+      "id": "promotion-pressure",
+      "statement": "Pressure follows increases in consequence rather than every thought.",
+      "test": "The smallest concrete test could change the promoted move and yields survives/narrows/fails/unresolved."
+    },
+    {
+      "id": "natural-ownership",
+      "statement": "Reuse the natural owner of truth or behavior instead of creating a drifting copy.",
+      "test": "If the natural owner changes, downstream behavior should update without manual synchronization."
+    },
+    {
+      "id": "bounded-stewardship",
+      "statement": "A justified owner absorbs repeated coherence for its bounded concern.",
+      "test": "Callers can follow the owner interface without incident history and naturally get coherent behavior."
+    },
+    {
+      "id": "ownership-first-engineering",
+      "statement": "When software is designed, implemented, reviewed, or materially changed, material ownership/state/composition/orchestration/construction/proof boundaries are resolved before substantive coding; existing violations use behavior-preserving incremental recovery.",
+      "test": "A context-free software agent reaches the engineering lens from the normal entrypoint, can place behavior/state/dependencies at natural owners before coding, and can migrate one existing ownership seam with parity before retiring the old path."
+    },
+    {
+      "id": "structure-as-index",
+      "statement": "Naming, placement, grouping, hierarchy, ordering, interfaces, and failures reduce reconstruction for the next mind.",
+      "test": "A context-free reader can orient before opening every file."
+    },
+    {
+      "id": "readme-landing-index",
+      "statement": "The root README is the maintained end-user landing projection: it gives plain-language orientation and routes by intent to natural owners instead of duplicating deep technical state.",
+      "test": "A first-time reader can understand what the project is, find a useful starting path, and navigate relevant content without learning the repository tree first; material project-facing changes do not leave the README stale."
+    },
+    {
+      "id": "verifiable-capsules",
+      "statement": "Work is decomposed into the smallest independently verifiable units that advance a parent outcome.",
+      "test": "Each capsule can complete, block, or be superseded without invalidating unrelated siblings."
+    },
+    {
+      "id": "integration-recompute",
+      "statement": "Parent work is recomputed from current accepted reality.",
+      "test": "Accepted child work can retire obsolete assumptions or dependencies without preserving stale checklist items."
+    },
+    {
+      "id": "measured-reach",
+      "statement": "Potential, available, attempted, and verified capability are separate evidence states.",
+      "test": "A tool being listed or permission being granted is never used as proof of an end-to-end outcome."
+    },
+    {
+      "id": "effective-movement",
+      "statement": "Use the smallest reversible move that produces decision-changing evidence, then converge.",
+      "test": "Additional movement has a causal reason rather than merely increasing activity."
+    },
+    {
+      "id": "context-right-sizing",
+      "statement": "Recovery gets a self-contained contract; continuity gets only the action-changing delta.",
+      "test": "Removing repeated backstory does not change the receiver's next action or judgment."
+    },
+    {
+      "id": "explicit-authority",
+      "statement": "Execution quality and confidence do not silently grant consequential decision authority.",
+      "test": "The accepted state names an authorized steward or rule."
+    },
+    {
+      "id": "ephemeral-initialization",
+      "statement": "Template initialization scaffolding remains active only until durable project ownership is explicitly accepted, then retires its trigger and agent-facing references.",
+      "test": "An uninitialized child has the activation scaffold and no project contract; a born child has a project contract, no activation scaffold, and cannot replay birth accidentally."
+    },
+    {
+      "id": "identity-bound-automation-exceptions",
+      "statement": "Automation may use a different interaction contract only when the exception is bound to authenticated event identity and a narrowly constrained mutation shape, never to branch naming alone.",
+      "test": "A human using an automation-looking branch cannot obtain the exception, and trusted automation changing anything outside its declared mechanical surface falls back to the ordinary governance contract."
+    },
+    {
+      "id": "relevant-space-before-invention",
+      "statement": "Inspect the relevant environment and existing owners far enough to avoid premature invention, then converge when more search is unlikely to change the move.",
+      "test": "Before adding a mechanism, a reader can identify what existing tree, skill, interface/service, history, and credible alternative were checked or why they could not change the decision."
+    },
+    {
+      "id": "behavior-preserving-abstraction",
+      "statement": "Abstraction may remove incident-specific surface detail only when causal behavior and decision-relevant observability remain discoverable.",
+      "test": "After removing proper nouns, the next mind can still find the trigger, owner, state transition, stop condition, proof, conditional resources, and provenance/measurement hooks that make the principle executable and longitudinally observable."
+    },
+    {
+      "id": "lean-reentry",
+      "statement": "A new or returning mind can enter the correct operating mode through a small repository-owned trigger instead of requiring the human to replay process mechanics.",
+      "test": "An AGENTS.md anchor ignites task-specific discovery, and an anchored REJOIN reconstructs parent work from accepted reality without narrating obsolete detours."
+    },
+    {
+      "id": "semantic-git-history",
+      "statement": "Git commits are semantic retrieval units in the repository memory trail, not mechanical snapshots.",
+      "test": "A later reader can use commit subjects/bodies to recover coherent intent, causal reason, resulting truth, and material limits without the originating chat."
+    },
+    {
+      "id": "agent-attribution-observability",
+      "statement": "Persistent history keeps forge actor, Git author, Git committer, logical agent, model identity, and visible signature distinguishable so contribution and survival can be measured over time.",
+      "test": "Two different agents using the same forge account remain distinguishable from one-line history plus structured commit provenance, and unavailable identity fields are reported rather than guessed."
+    },
+    {
+      "id": "self-coherence",
+      "statement": "The repository must exemplify its own rules.",
+      "test": "Each discovered contradiction becomes implemented, justified, or routed to a separate owner."
+    },
+    {
+      "id": "desired-state-idempotency",
+      "statement": "Provisioning and governance are declared as desired state and converge under repeated application.",
+      "test": "Running the same bootstrap twice does not create duplicate rules or divergent configuration."
+    }
+  ]
+}

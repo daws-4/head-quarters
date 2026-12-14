@@ -1,0 +1,4 @@
+[submodule "core"]
+	path = core
+	url = ../core.git
+	branch = main

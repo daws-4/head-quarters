@@ -1,0 +1,95 @@
+{
+  "schema_version": "1",
+  "foundation_version": "0.4.3",
+  "repository": {
+    "default_branch": "main",
+    "is_template": true,
+    "allow_squash_merge": true,
+    "allow_rebase_merge": true,
+    "allow_merge_commit": false,
+    "allow_auto_merge": true,
+    "delete_branch_on_merge": true,
+    "allow_update_branch": true
+  },
+  "branch": {
+    "ruleset_name": "foundation-main",
+    "required_status_check": "foundation",
+    "required_approvals": 1,
+    "dismiss_stale_reviews": true,
+    "require_last_push_approval": true,
+    "require_review_thread_resolution": true,
+    "require_extra_approval_for_unattributed_changes": true,
+    "prevent_force_push": true,
+    "prevent_deletion": true,
+    "require_linear_history": true,
+    "allowed_merge_methods": [
+      "squash",
+      "rebase"
+    ]
+  },
+  "workflow": {
+    "branch_pattern": "(?:dependabot/.+|renovate/.+|(?:init|feat|fix|docs|refactor|test|chore|ci|build|perf|research|decision|evidence|governance)/[0-9]+-[a-z0-9][a-z0-9._-]*)",
+    "pr_title_pattern": "(?:init|feat|fix|docs|refactor|test|chore|ci|build|perf|research|decision|evidence|governance)(?:\\([a-z0-9._/-]+\\))?!?: .+",
+    "required_pr_sections": [
+      "Outcome",
+      "Evidence",
+      "Authority",
+      "Pressure",
+      "Proof",
+      "Rollback"
+    ]
+  },
+  "foundation_change_paths": [
+    "AGENTS.md",
+    "BIRTH-CERT.md",
+    "FOUNDATION.md",
+    "FOUNDATION_VERSION",
+    "foundation/",
+    ".agents/skills/",
+    "governance/",
+    "scripts/",
+    "bootstrap/",
+    ".github/workflows/foundation.yml",
+    ".agents/ATTRIBUTION.md",
+    ".githooks/"
+  ],
+  "automation": {
+    "dependabot": {
+      "actor_login": "dependabot[bot]",
+      "actor_id": 49699333,
+      "actor_type": "Bot",
+      "head_prefix": "dependabot/",
+      "allow_generated_pr_body": true,
+      "allow_mechanical_workflow_uses_semver_exemption": true,
+      "mechanical_semver_exempt_path_patterns": [
+        "^\\.github/workflows/[^/]+\\.ya?ml$"
+      ]
+    }
+  },
+  "commit": {
+    "types": [
+      "init",
+      "feat",
+      "fix",
+      "docs",
+      "refactor",
+      "test",
+      "chore",
+      "ci",
+      "build",
+      "perf",
+      "research",
+      "decision",
+      "evidence",
+      "governance"
+    ],
+    "require_causal_body": true,
+    "attribution_policy": ".agents/ATTRIBUTION.md",
+    "required_agent_trailers": [
+      "Agent-ID",
+      "Agent-Model",
+      "Agent-Signature"
+    ],
+    "local_hooks_path": ".githooks"
+  }
+}

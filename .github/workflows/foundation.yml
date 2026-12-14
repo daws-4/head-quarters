@@ -1,0 +1,30 @@
+name: foundation
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  foundation:
+    name: foundation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Verify foundation contract
+        run: python3 scripts/verify_foundation.py --ci
+
+      - name: Pressure-test foundation
+        run: python3 scripts/pressure_test.py
+
+      - name: Run bootstrap unit tests
+        run: python3 -m unittest discover -s tests -v

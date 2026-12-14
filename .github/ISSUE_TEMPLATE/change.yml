@@ -1,0 +1,33 @@
+name: Bounded change
+description: Register one independently verifiable outcome.
+title: ""
+labels: []
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: What becomes observably true?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Essential evidence
+      description: Direct sources only; separate observation from interpretation.
+    validations:
+      required: true
+  - type: textarea
+    id: authority
+    attributes:
+      label: Authority and boundaries
+      description: What may be decided or changed here, and what must not be absorbed?
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: What observable proof closes this capsule?
+    validations:
+      required: true

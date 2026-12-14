@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+
+root="$(git rev-parse --show-toplevel)"
+. "$root/.githooks/python.sh"
+exec $PYTHON "$root/scripts/commit_policy.py" check-message "$1"

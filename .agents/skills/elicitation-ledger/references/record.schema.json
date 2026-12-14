@@ -1,0 +1,469 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "record.schema.json",
+  "title": "Elicitation record v1",
+  "description": "Stable contract for one independently reprocessable elicitation relation. Raw evidence remains source evidence; processing and authority metadata may evolve without rewriting it.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "context",
+    "seeker",
+    "question",
+    "answerer",
+    "answer",
+    "processing",
+    "accountability"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "elicitation.qa.v1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Optional human-facing ordinal. Ordering authority belongs to the manifest."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "context": {
+      "type": "object",
+      "required": [
+        "scope",
+        "owner_ref"
+      ],
+      "properties": {
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Local scope or capsule name; not an authority claim."
+        },
+        "owner_ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Direct reference to the ledger, issue, document, or surface that owns the inquiry."
+        },
+        "thread": {
+          "type": "string"
+        },
+        "captured_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "seeker": {
+      "type": "object",
+      "required": [
+        "actor",
+        "question_type",
+        "intention",
+        "hypotheses",
+        "intended_outcome"
+      ],
+      "properties": {
+        "actor": {
+          "type": "string"
+        },
+        "question_type": {
+          "type": "string"
+        },
+        "intention": {
+          "$ref": "#/$defs/annotatedText"
+        },
+        "hypotheses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/annotatedText"
+          },
+          "description": "Auditable elicitation design hypotheses, not private chain-of-thought."
+        },
+        "intended_outcome": {
+          "$ref": "#/$defs/annotatedText"
+        }
+      },
+      "additionalProperties": false
+    },
+    "question": {
+      "$ref": "#/$defs/rawTurn"
+    },
+    "answerer": {
+      "type": "object",
+      "required": [
+        "actor",
+        "role"
+      ],
+      "properties": {
+        "actor": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "answer": {
+      "$ref": "#/$defs/rawTurn"
+    },
+    "processing": {
+      "type": "object",
+      "required": [
+        "claims",
+        "open_questions"
+      ],
+      "properties": {
+        "assessments": {
+          "type": "object",
+          "description": "Optional named analysis lenses. Lens names are instance-specific; the schema does not canonize one analysis vocabulary.",
+          "additionalProperties": {
+            "$ref": "#/$defs/assessment"
+          }
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        },
+        "open_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "binding_semantics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bindingSemantic"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "accountability": {
+      "type": "object",
+      "required": [
+        "provenance",
+        "lineage",
+        "relations"
+      ],
+      "properties": {
+        "provenance": {
+          "type": "object",
+          "required": [
+            "source_surface",
+            "question_fidelity",
+            "answer_fidelity",
+            "transformations"
+          ],
+          "properties": {
+            "source_surface": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Direct source reference when one exists; null/omitted when the durable record is the only retained source."
+            },
+            "question_fidelity": {
+              "$ref": "#/$defs/fidelity"
+            },
+            "answer_fidelity": {
+              "$ref": "#/$defs/fidelity"
+            },
+            "exclusions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Context deliberately excluded from raw evidence, with the reason stated plainly."
+            },
+            "transformations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "lineage": {
+          "type": "object",
+          "required": [
+            "checkpoints"
+          ],
+          "properties": {
+            "checkpoints": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "decision_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Record-specific accepted/candidate decision references only. Corpus-level decision authority belongs to the manifest."
+            }
+          },
+          "additionalProperties": false
+        },
+        "relations": {
+          "type": "object",
+          "required": [
+            "supersedes",
+            "superseded_by",
+            "refines",
+            "refined_by"
+          ],
+          "description": "Relations between processed record states; raw source evidence is immutable and is not superseded by these relations.",
+          "properties": {
+            "supersedes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "superseded_by": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "refines": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "refined_by": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "fidelity": {
+      "enum": [
+        "verbatim",
+        "selection-resolved",
+        "reconstructed",
+        "missing"
+      ]
+    },
+    "annotatedText": {
+      "type": "object",
+      "required": [
+        "text",
+        "status"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "explicit",
+            "reconstructed",
+            "inferred"
+          ]
+        },
+        "basis": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "binding": {
+      "type": "object",
+      "required": [
+        "token",
+        "text"
+      ],
+      "properties": {
+        "token": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "rawTurn": {
+      "type": "object",
+      "required": [
+        "raw",
+        "bindings"
+      ],
+      "properties": {
+        "raw": {
+          "type": "string",
+          "description": "Source wording. Processing must not rewrite this field."
+        },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/binding"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "assessment": {
+      "type": "object",
+      "required": [
+        "summary",
+        "evidence_refs",
+        "status"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "signals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "enum": [
+            "observed",
+            "inferred"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "claim": {
+      "type": "object",
+      "required": [
+        "kind",
+        "text",
+        "status",
+        "evidence_refs"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "Claim type is intentionally open; examples include interpretation, candidate-principle, decision, observation, or handoff."
+        },
+        "text": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "inferred",
+            "proposed",
+            "accepted",
+            "observed",
+            "superseded"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "bindingSemantic": {
+      "type": "object",
+      "required": [
+        "token",
+        "relation",
+        "treatment",
+        "rationale"
+      ],
+      "properties": {
+        "token": {
+          "type": "string"
+        },
+        "relation": {
+          "enum": [
+            "primary",
+            "clarifies",
+            "extends",
+            "synthesizes",
+            "context",
+            "independent"
+          ]
+        },
+        "treatment": {
+          "enum": [
+            "include",
+            "dim",
+            "hide",
+            "ignore",
+            "split"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "target_record": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

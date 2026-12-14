@@ -1,0 +1,4 @@
+# Hooks run under sh. A CRLF checkout (core.autocrlf=true on Windows) would leak
+# "\r" into their last argument, so they stay LF on every platform.
+.githooks/* text eol=lf
+*.sh text eol=lf

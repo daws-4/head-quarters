@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "manifest.schema.json",
+  "title": "Elicitation manifest v1",
+  "description": "Stable register for one elicitation corpus. The manifest points to the durable contract and evidence; it does not restate policy or duplicate derived counts.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "purpose",
+    "owner_ref",
+    "contract",
+    "records",
+    "gaps",
+    "retired_records",
+    "completion",
+    "authority"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "elicitation.manifest.v1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "owner_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contract": {
+      "type": "object",
+      "required": [
+        "record_schema",
+        "manifest_schema",
+        "skill"
+      ],
+      "properties": {
+        "record_schema": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manifest_schema": {
+          "type": "string",
+          "minLength": 1
+        },
+        "skill": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "path"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "description"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "source_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unblock_when": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "retired_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "replaced_by",
+          "source_preserved_in",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "replaced_by": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_preserved_in": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "completion": {
+      "type": "object",
+      "required": [
+        "execution",
+        "review",
+        "condition"
+      ],
+      "properties": {
+        "execution": {
+          "enum": [
+            "open",
+            "partial",
+            "complete"
+          ]
+        },
+        "review": {
+          "enum": [
+            "unreviewed",
+            "under-review",
+            "accepted"
+          ]
+        },
+        "condition": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "authority": {
+      "type": "object",
+      "required": [
+        "decision_state",
+        "decision_refs"
+      ],
+      "properties": {
+        "decision_state": {
+          "enum": [
+            "none",
+            "candidate",
+            "accepted",
+            "superseded"
+          ]
+        },
+        "decision_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "source_scope": {
+      "type": "object",
+      "properties": {
+        "surfaces": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
